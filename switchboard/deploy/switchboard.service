@@ -1,0 +1,17 @@
+# Example systemd unit. Replace the user and the project path for each host.
+# Install: sudo cp deploy/switchboard.service /etc/systemd/system/ && sudo systemctl enable --now switchboard
+[Unit]
+Description=Switchboard Discord assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=CHANGE_ME
+WorkingDirectory=/opt/switchboard
+EnvironmentFile=/opt/switchboard/.env
+ExecStart=/opt/switchboard/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

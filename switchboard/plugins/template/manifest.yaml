@@ -1,0 +1,7 @@
+id: template
+# Model alias from the environment: MODEL_ALIAS_<NAME>. Never a raw model id.
+model: default
+# Maximum model calls per turn before the bot stops and asks you to continue.
+max_steps: 6
+# Approximate number of recent messages sent to the model.
+history_limit: 20
